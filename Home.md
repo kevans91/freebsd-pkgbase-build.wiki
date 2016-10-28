@@ -1,0 +1,13 @@
+# Extra Information
+## But the readme was so awesome, why this?
+Because I encountered problems when trying to use `pkgbase` the way I want to, and I hadn't yet figured things out. Consider this my list of problems I've encountered and solved in some way -- there's probably only one problem below, but never fear, it will be added onto as I go.
+
+## Initial Bootstrapping
+If you haven't yet, please go read the information on the [FreeBSD Wiki](https://wiki.freebsd.org/PkgBase) about this. It has some good information, but if you are using this project, then not all of it works as well. Specifically, the advice to use:
+
+    # pkg install -g 'FreeBSD-*'
+
+This is good, but it can also lead to a lot of cruft. Specifically, other kernel configurations that I don't want. In my case, I'm building five different kernel configs (+ GENERIC) specific to five different machines -- surely I don't want more than the one for the machine I'm on. Correct! So, you do this in two steps instead of one:
+
+    # pkg install -x 'FreeBSD-[^k].+'
+    # pkg install -g 'FreeBSD-kernel-$config'
