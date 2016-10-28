@@ -11,3 +11,5 @@ This is good, but it can also lead to a lot of cruft. Specifically, other kernel
 
     # pkg install -x 'FreeBSD-[^k].+'
     # pkg install -g 'FreeBSD-kernel-$config'
+
+Don't get me wrong, there's still going to be a lot of cruft you probably don't want, so don't take my word for it. Remember to look at what you're actually installing on your system before you blindly install everything.
