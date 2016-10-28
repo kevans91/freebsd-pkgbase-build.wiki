@@ -1,8 +1,8 @@
-# Extra Information
-## But the readme was so awesome, why this?
+## Extra Information
+### But the readme was so awesome, why this?
 Because I encountered problems when trying to use `pkgbase` the way I want to, and I hadn't yet figured things out. Consider this my list of problems I've encountered and solved in some way -- there's probably only one problem below, but never fear, it will be added onto as I go.
 
-## Initial Bootstrapping
+### Initial Bootstrapping
 If you haven't yet, please go read the information on the [FreeBSD Wiki](https://wiki.freebsd.org/PkgBase) about this. It has some good information, but if you are using this project, then not all of it works as well. Specifically, the advice to use:
 
     # pkg install -g 'FreeBSD-*'
@@ -13,7 +13,7 @@ This is good, but it can also lead to a lot of cruft. Specifically, other kernel
 
 Obviously you'll need to throw a -debug in there if you want to add in the debug kernel as well, and you don't necessarily *need* the -generic kernel but I like to throw it in anyways in case I screw something up. Also, don't get me wrong, there's still going to be a lot of cruft you probably don't want, so don't take my word for it. Remember to look at what you're actually installing on your system before you blindly install everything.
 
-## Kernel Choice
+### Kernel Choice
 To someone that actually knows what they're doing (i.e. not me), this is probably an obvious one. However, I am not the brightest potato. If you've made the choice, like me, to go ahead and install GENERIC, then this is going to be the default boot kernel. Therefore, if you don't want this and you don't have a kernel= choice in /boot/loader.conf, a la:
 
     kernel="kernel.$CONF"
