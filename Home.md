@@ -7,9 +7,8 @@ If you haven't yet, please go read the information on the [FreeBSD Wiki](https:/
 
     # pkg install -g 'FreeBSD-*'
 
-This is good, but it can also lead to a lot of cruft. Specifically, other kernel configurations that I don't want. In my case, I'm building five different kernel configs (+ GENERIC) specific to five different machines -- surely I don't want more than the one for the machine I'm on. Correct! So, you do this in two steps instead of one:
+This is good, but it can also lead to a lot of cruft. Specifically, other kernel configurations that I don't want. In my case, I'm building five different kernel configs (+ GENERIC) specific to five different machines -- surely I don't want more than the one for the machine I'm on. Correct! So, here's my way of bootstrapping (w/ $config = strtolower($config)):
 
-    # pkg install -x 'FreeBSD-[^k].+'
-    # pkg install -g 'FreeBSD-kernel-$config'
+    # pkg install -x 'FreeBSD-[^k].+' 'FreeBSD-kernel-$config$'
 
-Don't get me wrong, there's still going to be a lot of cruft you probably don't want, so don't take my word for it. Remember to look at what you're actually installing on your system before you blindly install everything.
+Obviously you'll need to throw a -debug in there if you want to add in the debug kernel as well. And don't get me wrong, there's still going to be a lot of cruft you probably don't want, so don't take my word for it. Remember to look at what you're actually installing on your system before you blindly install everything.
