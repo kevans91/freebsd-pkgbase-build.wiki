@@ -9,6 +9,6 @@ If you haven't yet, please go read the information on the [FreeBSD Wiki](https:/
 
 This is good, but it can also lead to a lot of cruft. Specifically, other kernel configurations that I don't want. In my case, I'm building five different kernel configs (+ GENERIC) specific to five different machines -- surely I don't want more than the one for the machine I'm on. Correct! So, here's my way of bootstrapping (w/ $config = strtolower($config)):
 
-    # pkg install -x 'FreeBSD-[^k].+' 'FreeBSD-kernel-generic$' 'FreeBSD-kernel-$config$'
+    # pkg install -r FreeBSD-base -x 'FreeBSD-[^k].+' 'FreeBSD-kernel-generic$' 'FreeBSD-kernel-$config$'
 
 Obviously you'll need to throw a -debug in there if you want to add in the debug kernel as well, and you don't necessarily *need* the -generic kernel but I like to throw it in anyways in case I screw something up. Also, don't get me wrong, there's still going to be a lot of cruft you probably don't want, so don't take my word for it. Remember to look at what you're actually installing on your system before you blindly install everything.
